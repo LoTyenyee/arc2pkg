@@ -2,6 +2,10 @@
 .pixi/*
 !.pixi/config.toml
 
+# Python 缓存
+__pycache__/
+*.pyc
+
 # 输入目录（保留手工维护的资产）
 in/*
 !in/pack.png

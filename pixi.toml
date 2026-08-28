@@ -1,10 +1,23 @@
 [workspace]
 channels = ["conda-forge"]
-name = "python"
+name = "arcpkg"
 platforms = ["linux-64"]
-version = "0.1.0"
-
-[tasks]
+version = "0.2.0"
 
 [dependencies]
 pyyaml = ">=6.0.3,<7"
+
+[feature.dev.dependencies]
+pytest = "*"
+ruff = "*"
+mypy = "*"
+
+[environments]
+default = { solve-group = "default" }
+dev = { features = ["dev"], solve-group = "default" }
+
+[tasks]
+test = { cmd = "pytest", default-environment = "dev" }
+lint = { cmd = "ruff check .", default-environment = "dev" }
+fmt = { cmd = "ruff format --check .", default-environment = "dev" }
+typecheck = { cmd = "mypy", default-environment = "dev" }

@@ -1,0 +1,38 @@
+[project]
+name = "arcpkg"
+version = "0.2.0"
+description = "将解包的 Arcaea 谱面转换为 ArcCreate 可导入的 .arcpkg 曲包"
+requires-python = ">=3.12"
+# 元数据声明；实际环境由 pixi.toml（conda）提供，pip 不安装本包
+dependencies = ["PyYAML>=6.0.3,<7"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# tmp/out 为产物；utils 为旧脚本，迁移完成后整体删除
+exclude = ["tmp", "out", ".pixi", "utils"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+# 中文注释/文档串使用全角标点，RUF001-003 会全部误报
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["arcpkg", "tests"]
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = "yaml.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
